@@ -1,0 +1,46 @@
+1.SELECT count(klienci.imie) as "ilosc_klientow"
+from klienci;
+
+
+2.SELECT AVG(produkty.cena) as "srednia cena"
+from produkty;
+
+
+3.SELECT MIN(produkty.cena) as "najtanszy produkt", MAX(produkty.cena) as "najdrozszy produkt"
+from produkty;
+
+
+4.SELECT COUNT(zamowienia.id)
+from zamowienia;
+
+
+
+5.SELECT SUM(zamowienia.ilosc)
+from zamowienia;
+
+
+6.SELECT COUNT(klienci.miasto), klienci.miasto
+from klienci
+group by klienci.miasto;
+
+
+7.SELECT zamowienia.ilosc * produkty.cena, klienci.imie, klienci.nazwisko
+from zamowienia
+join produkty on produkty.id = zamowienia.produkt_id
+join klienci on klienci.id = zamowienia.klient_id
+group by klienci.imie , klienci.nazwisko
+
+
+8.select avg(produkty.cena), produkty.kategoria
+from produkty
+group by produkty.kategoria;
+
+
+9.select count(produkty.id), produkty.kategoria
+from produkty
+group by produkty.kategoria;
+
+10.select count(zamowienia.ilosc), klienci.imie, klienci.nazwisko
+from zamowienia
+join klienci on klienci.id = zamowienia.klient_id
+group by klienci.imie;
